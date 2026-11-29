@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "418277568415",
+    "project_id": "devmob-gestion-budgetaire",
+    "storage_bucket": "devmob-gestion-budgetaire.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:418277568415:android:f77fe2e5477c9c4a9017aa",
+        "android_client_info": {
+          "package_name": "com.example.devmob_gestion_budgetaire"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAyMG7qZgtb4m2HZHXcaH2kmg446ov0ayQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
