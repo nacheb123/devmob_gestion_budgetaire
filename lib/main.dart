@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 
 import 'firebase_options.dart';
 import 'providers/auth_provider.dart';
+import 'providers/category_provider.dart';
 import 'views/auth/login_page.dart';
 import 'views/dashboard/overview_page.dart';
 
@@ -16,6 +17,11 @@ Future<void> main() async {
     MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (_) => AuthProvider()),
+        ChangeNotifierProxyProvider<AuthProvider, CategoryProvider>(
+          create: (_) => CategoryProvider(),
+          update: (_, auth, categories) =>
+              categories!..updateUser(auth.user?.uid),
+        ),
       ],
       child: const MyApp(),
     ),
