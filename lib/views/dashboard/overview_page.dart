@@ -2,8 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../providers/auth_provider.dart';
+import '../../providers/transaction_provider.dart';
 import '../category/category_page.dart';
+import '../transaction/add_transaction_page.dart';
 import '../transaction/transaction_list_page.dart';
+import 'balance_card.dart';
+import 'recent_transactions.dart';
 
 class OverviewPage extends StatelessWidget {
   const OverviewPage({super.key});
@@ -11,10 +15,11 @@ class OverviewPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final auth = context.watch<AuthProvider>();
+    final tx = context.watch<TransactionProvider>();
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Accueil'),
+        title: Text('Bonjour ${auth.user?.displayName ?? ''} 👋'),
         actions: [
           IconButton(
             icon: const Icon(Icons.receipt_long),
@@ -37,11 +42,24 @@ class OverviewPage extends StatelessWidget {
           ),
         ],
       ),
-      body: Center(
-        child: Text(
-          'Bienvenue ${auth.user?.displayName ?? auth.user?.email ?? ''} 👋',
-          style: Theme.of(context).textTheme.titleLarge,
+      body: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          BalanceCard(
+            balance: tx.balance,
+            income: tx.totalIncome,
+            expense: tx.totalExpense,
+          ),
+          const SizedBox(height: 24),
+          const RecentTransactions(),
+        ],
+      ),
+      floatingActionButton: FloatingActionButton.extended(
+        onPressed: () => Navigator.of(context).push(
+          MaterialPageRoute(builder: (_) => const AddTransactionPage()),
         ),
+        icon: const Icon(Icons.add),
+        label: const Text('Transaction'),
       ),
     );
   }
