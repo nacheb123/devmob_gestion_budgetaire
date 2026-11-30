@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 
 import 'firebase_options.dart';
 import 'providers/auth_provider.dart';
+import 'providers/budget_provider.dart';
 import 'providers/category_provider.dart';
 import 'providers/transaction_provider.dart';
 import 'views/auth/login_page.dart';
@@ -27,6 +28,10 @@ Future<void> main() async {
           create: (_) => TransactionProvider(),
           update: (_, auth, transactions) =>
               transactions!..updateUser(auth.user?.uid),
+        ),
+        ChangeNotifierProxyProvider<AuthProvider, BudgetProvider>(
+          create: (_) => BudgetProvider(),
+          update: (_, auth, budget) => budget!..updateUser(auth.user?.uid),
         ),
       ],
       child: const MyApp(),
