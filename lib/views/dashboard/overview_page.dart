@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../providers/auth_provider.dart';
+import '../category/category_page.dart';
 
 class OverviewPage extends StatelessWidget {
   const OverviewPage({super.key});
@@ -14,6 +15,13 @@ class OverviewPage extends StatelessWidget {
       appBar: AppBar(
         title: const Text('Accueil'),
         actions: [
+          IconButton(
+            icon: const Icon(Icons.category),
+            tooltip: 'Catégories',
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => const CategoryPage()),
+            ),
+          ),
           IconButton(
             icon: const Icon(Icons.logout),
             tooltip: 'Se déconnecter',
