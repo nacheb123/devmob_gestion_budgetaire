@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../../providers/auth_provider.dart';
 import '../../providers/transaction_provider.dart';
 import '../category/category_page.dart';
+import '../settings/budget_goal_page.dart';
 import '../transaction/add_transaction_page.dart';
 import '../transaction/transaction_list_page.dart';
 import 'balance_card.dart';
@@ -33,6 +34,13 @@ class OverviewPage extends StatelessWidget {
             tooltip: 'Catégories',
             onPressed: () => Navigator.of(context).push(
               MaterialPageRoute(builder: (_) => const CategoryPage()),
+            ),
+          ),
+          IconButton(
+            icon: const Icon(Icons.flag),
+            tooltip: 'Objectifs',
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => const BudgetGoalPage()),
             ),
           ),
           IconButton(
