@@ -6,6 +6,7 @@ import '../../providers/transaction_provider.dart';
 import '../category/category_page.dart';
 import '../report/report_page.dart';
 import '../settings/budget_goal_page.dart';
+import '../settings/profile_page.dart';
 import '../transaction/add_transaction_page.dart';
 import '../transaction/transaction_list_page.dart';
 import 'balance_card.dart';
@@ -52,9 +53,11 @@ class OverviewPage extends StatelessWidget {
             ),
           ),
           IconButton(
-            icon: const Icon(Icons.logout),
-            tooltip: 'Se déconnecter',
-            onPressed: () => auth.logout(),
+            icon: const Icon(Icons.person),
+            tooltip: 'Profil',
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => const ProfilePage()),
+            ),
           ),
         ],
       ),
