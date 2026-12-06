@@ -89,84 +89,90 @@ class ProfilePage extends StatelessWidget {
                 ],
               ),
             ),
-            // Contenu qui chevauche le header
+            // Contenu centré qui chevauche le header
             Transform.translate(
               offset: const Offset(0, -30),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: Column(
-                  children: [
-                    Row(
+              child: Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 600),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    child: Column(
                       children: [
-                        Expanded(
-                          child: _stat(
-                            Icons.receipt_long_outlined,
-                            '${tx.transactions.length}',
-                            'Transactions',
-                            primary,
+                        Row(
+                          children: [
+                            Expanded(
+                              child: _stat(
+                                Icons.receipt_long_outlined,
+                                '${tx.transactions.length}',
+                                'Transactions',
+                                primary,
+                              ),
+                            ),
+                            const SizedBox(width: 12),
+                            Expanded(
+                              child: _stat(
+                                Icons.category_outlined,
+                                '${cats.categories.length}',
+                                'Catégories',
+                                primary,
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 12),
+                        _row(
+                          icon: Icons.payments_outlined,
+                          label: 'Devise',
+                          trailing: const Text(
+                            'Dinar tunisien (DT)',
+                            style: TextStyle(fontWeight: FontWeight.bold),
+                          ),
+                          primary: primary,
+                        ),
+                        const SizedBox(height: 10),
+                        _row(
+                          icon: Icons.flag_outlined,
+                          label: 'Objectifs mensuels',
+                          trailing: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(
+                                'Gérer',
+                                style: TextStyle(color: Colors.grey.shade600),
+                              ),
+                              const Icon(Icons.chevron_right,
+                                  color: Colors.grey),
+                            ],
+                          ),
+                          primary: primary,
+                          onTap: () => Navigator.of(context).push(
+                            MaterialPageRoute(
+                              builder: (_) => const BudgetGoalPage(),
+                            ),
                           ),
                         ),
-                        const SizedBox(width: 12),
-                        Expanded(
-                          child: _stat(
-                            Icons.category_outlined,
-                            '${cats.categories.length}',
-                            'Catégories',
-                            primary,
+                        const SizedBox(height: 24),
+                        OutlinedButton.icon(
+                          style: OutlinedButton.styleFrom(
+                            minimumSize: const Size.fromHeight(52),
+                            foregroundColor: const Color(0xFFC0392B),
+                            side: const BorderSide(color: Color(0xFFC0392B)),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(14),
+                            ),
+                          ),
+                          onPressed: () => auth.logout(),
+                          icon: const Icon(Icons.logout),
+                          label: const Text(
+                            'Se déconnecter',
+                            style: TextStyle(fontWeight: FontWeight.bold),
                           ),
                         ),
+                        const SizedBox(height: 24),
                       ],
                     ),
-                    const SizedBox(height: 12),
-                    _row(
-                      icon: Icons.payments_outlined,
-                      label: 'Devise',
-                      trailing: const Text(
-                        'DT',
-                        style: TextStyle(fontWeight: FontWeight.bold),
-                      ),
-                      primary: primary,
-                    ),
-                    const SizedBox(height: 10),
-                    _row(
-                      icon: Icons.flag_outlined,
-                      label: 'Objectifs mensuels',
-                      trailing: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text(
-                            'Gérer',
-                            style: TextStyle(color: Colors.grey.shade600),
-                          ),
-                          const Icon(Icons.chevron_right, color: Colors.grey),
-                        ],
-                      ),
-                      primary: primary,
-                      onTap: () => Navigator.of(context).push(
-                        MaterialPageRoute(
-                          builder: (_) => const BudgetGoalPage(),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 24),
-                    OutlinedButton.icon(
-                      style: OutlinedButton.styleFrom(
-                        minimumSize: const Size.fromHeight(52),
-                        foregroundColor: const Color(0xFFC0392B),
-                        side: const BorderSide(color: Color(0xFFC0392B)),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(14),
-                        ),
-                      ),
-                      onPressed: () => auth.logout(),
-                      icon: const Icon(Icons.logout),
-                      label: const Text(
-                        'Se déconnecter',
-                        style: TextStyle(fontWeight: FontWeight.bold),
-                      ),
-                    ),
-                    const SizedBox(height: 24),
-                  ],
+                  ),
                 ),
               ),
             ),
