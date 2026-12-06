@@ -2,8 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../providers/auth_provider.dart';
-import '../../providers/category_provider.dart';
-import '../../providers/transaction_provider.dart';
 import 'budget_goal_page.dart';
 
 class ProfilePage extends StatelessWidget {
@@ -12,74 +10,113 @@ class ProfilePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final auth = context.watch<AuthProvider>();
-    final tx = context.watch<TransactionProvider>();
-    final cats = context.watch<CategoryProvider>();
     final user = auth.user;
     final name = user?.displayName ?? '';
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Profil')),
+      appBar: AppBar(
+        title: const Text(
+          'Profil',
+          style: TextStyle(fontWeight: FontWeight.bold, fontSize: 26),
+        ),
+        centerTitle: false,
+      ),
       body: ListView(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
         children: [
-          const SizedBox(height: 16),
-          Center(
-            child: CircleAvatar(
-              radius: 48,
-              backgroundColor: Theme.of(context).colorScheme.primary,
-              child: Text(
-                name.isNotEmpty ? name[0].toUpperCase() : '?',
-                style: const TextStyle(fontSize: 40, color: Colors.white),
-              ),
-            ),
-          ),
-          const SizedBox(height: 16),
-          Center(
-            child: Text(
-              name,
-              style: Theme.of(context).textTheme.headlineSmall,
-            ),
-          ),
-          Center(child: Text(user?.email ?? '')),
-          const SizedBox(height: 24),
-          Card(
-            child: Column(
+          _box(
+            Row(
               children: [
-                ListTile(
-                  leading: const Icon(Icons.receipt_long),
-                  title: const Text('Transactions'),
-                  trailing: Text('${tx.transactions.length}'),
+                CircleAvatar(
+                  radius: 24,
+                  backgroundColor: Theme.of(context).colorScheme.primary,
+                  child: Text(
+                    name.isNotEmpty ? name[0].toUpperCase() : '?',
+                    style: const TextStyle(color: Colors.white, fontSize: 20),
+                  ),
                 ),
-                ListTile(
-                  leading: const Icon(Icons.category),
-                  title: const Text('Catégories'),
-                  trailing: Text('${cats.categories.length}'),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        name,
+                        style: const TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 17,
+                        ),
+                      ),
+                      Text(
+                        user?.email ?? '',
+                        style: TextStyle(color: Colors.grey.shade600),
+                      ),
+                    ],
+                  ),
                 ),
               ],
             ),
           ),
-          const SizedBox(height: 8),
-          Card(
-            child: ListTile(
-              leading: const Icon(Icons.flag),
-              title: const Text('Objectifs mensuels'),
-              trailing: const Icon(Icons.chevron_right),
-              onTap: () => Navigator.of(context).push(
-                MaterialPageRoute(builder: (_) => const BudgetGoalPage()),
+          const SizedBox(height: 10),
+          _box(
+            const Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text('Devise'),
+                Text('DT', style: TextStyle(fontWeight: FontWeight.bold)),
+              ],
+            ),
+          ),
+          const SizedBox(height: 10),
+          InkWell(
+            borderRadius: BorderRadius.circular(16),
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => const BudgetGoalPage()),
+            ),
+            child: _box(
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  const Text('Objectifs mensuels'),
+                  Text(
+                    'Gérer',
+                    style: TextStyle(color: Colors.grey.shade600),
+                  ),
+                ],
               ),
             ),
           ),
-          const SizedBox(height: 24),
-          FilledButton.icon(
-            onPressed: () {
-              Navigator.of(context).popUntil((route) => route.isFirst);
-              auth.logout();
-            },
-            icon: const Icon(Icons.logout),
-            label: const Text('Se déconnecter'),
+          const SizedBox(height: 20),
+          OutlinedButton(
+            style: OutlinedButton.styleFrom(
+              minimumSize: const Size.fromHeight(52),
+              foregroundColor: const Color(0xFFC0392B),
+              side: const BorderSide(color: Color(0xFFC0392B)),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12),
+              ),
+            ),
+            onPressed: () => auth.logout(),
+            child: const Text(
+              'Se déconnecter',
+              style: TextStyle(fontWeight: FontWeight.bold),
+            ),
           ),
         ],
       ),
+    );
+  }
+
+  Widget _box(Widget child) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: const Color(0xFFE3E3DE)),
+      ),
+      child: child,
     );
   }
 }
